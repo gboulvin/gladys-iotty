@@ -3,147 +3,343 @@
   "type": "device",
   "name": "iotty",
   "description": {
-    "en": "iotty connected switches, plugs and shutters: on/off, opening and closing",
-    "fr": "Intégration iotty pour Gladys Assistant.",
-    "de": "iotty-Integration für Gladys Assistant.",
-    "es": "Integración de iotty para Gladys Assistant."
+    "en": "Control iotty switches, outlets and shutters from the iotty cloud",
+    "fr": "Pilotez vos interrupteurs, prises et volets iotty via le cloud iotty",
+    "de": "Steuern Sie iotty-Schalter, Steckdosen und Rollläden über die iotty-Cloud",
+    "es": "Controle interruptores, enchufes y persianas iotty desde la nube de iotty"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-iotty:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-iotty/main/cover.png",
   "categories": ["lighting"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Enter the OAuth client id and secret provided by iotty, save, then press Connect and sign in with your iotty account.",
+        "fr": "Saisissez l'identifiant et le secret OAuth fournis par iotty, enregistrez, puis appuyez sur Connecter et identifiez-vous avec votre compte iotty.",
+        "de": "Geben Sie die von iotty bereitgestellte OAuth-Client-ID und das Geheimnis ein, speichern Sie, tippen Sie auf Verbinden und melden Sie sich mit Ihrem iotty-Konto an.",
+        "es": "Introduzca el id de cliente y el secreto OAuth proporcionados por iotty, guarde, pulse Conectar e inicie sesión con su cuenta iotty."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.home-assistant.io/integrations/iotty/",
+          "label": {
+            "en": "iotty devices and setup",
+            "fr": "Appareils et mise en route iotty",
+            "de": "iotty-Geräte und Einrichtung",
+            "es": "Dispositivos y configuración de iotty"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "client_id",
+      "type": "string",
+      "label": {
+        "en": "OAuth client id",
+        "fr": "Identifiant client OAuth",
+        "de": "OAuth-Client-ID",
+        "es": "Id de cliente OAuth"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "Client id of your application, given by iotty.",
+        "fr": "Identifiant client de votre application, fourni par iotty.",
+        "de": "Client-ID Ihrer Anwendung, von iotty bereitgestellt.",
+        "es": "Id de cliente de su aplicación, proporcionado por iotty."
+      },
+      "placeholder": {
+        "en": "e.g. my-iotty-client",
+        "fr": "ex. mon-client-iotty",
+        "de": "z. B. mein-iotty-client",
+        "es": "p. ej. mi-cliente-iotty"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "client_secret",
+      "type": "secret",
+      "label": {
+        "en": "OAuth client secret",
+        "fr": "Secret client OAuth",
+        "de": "OAuth-Client-Geheimnis",
+        "es": "Secreto de cliente OAuth"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "description": {
+        "en": "Client secret of your application, given by iotty.",
+        "fr": "Secret client de votre application, fourni par iotty.",
+        "de": "Client-Geheimnis Ihrer Anwendung, von iotty bereitgestellt.",
+        "es": "Secreto de cliente de su aplicación, proporcionado por iotty."
+      },
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "key": "account",
+      "type": "oauth2",
+      "label": {
+        "en": "iotty account",
+        "fr": "Compte iotty",
+        "de": "iotty-Konto",
+        "es": "Cuenta iotty"
+      },
+      "description": {
+        "en": "Sign in to iotty to let Gladys control your devices.",
+        "fr": "Connectez-vous à iotty pour que Gladys pilote vos appareils.",
+        "de": "Melden Sie sich bei iotty an, damit Gladys Ihre Geräte steuern kann.",
+        "es": "Inicie sesión en iotty para que Gladys controle sus dispositivos."
+      }
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the device statuses are read from the cloud, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture de l'état des appareils dans le cloud, en secondes (une minute minimum).",
+        "de": "Wie oft der Gerätestatus aus der Cloud gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura del estado de los dispositivos en la nube, en segundos (mínimo un minuto)."
+      },
+      "placeholder": {
+        "en": "e.g. 60",
+        "fr": "ex. 60",
+        "de": "z. B. 60",
+        "es": "p. ej. 60"
       },
       "required": false,
-      "default": 300,
+      "default": 60,
       "min": 60,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "switch_changed",
+      "label": {
+        "en": "Switch or outlet changed",
+        "fr": "Interrupteur ou prise modifié",
+        "de": "Schalter oder Steckdose geändert",
+        "es": "Interruptor o enchufe modificado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A switch or an outlet was turned on or off.",
+        "fr": "Un interrupteur ou une prise a été allumé ou éteint.",
+        "de": "Ein Schalter oder eine Steckdose wurde ein- oder ausgeschaltet.",
+        "es": "Un interruptor o un enchufe se encendió o apagó."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "on",
+              "label": {
+                "en": "On",
+                "fr": "Allumé",
+                "de": "An",
+                "es": "Encendido"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Off",
+                "fr": "Éteint",
+                "de": "Aus",
+                "es": "Apagado"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "state",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "shutter_moved",
+      "label": {
+        "en": "Shutter movement",
+        "fr": "Mouvement de volet",
+        "de": "Rollladenbewegung",
+        "es": "Movimiento de persiana"
+      },
+      "description": {
+        "en": "A shutter started opening or closing, or stopped.",
+        "fr": "Un volet a commencé à s'ouvrir ou se fermer, ou s'est arrêté.",
+        "de": "Ein Rollladen begann zu öffnen oder zu schließen oder hielt an.",
+        "es": "Una persiana empezó a abrirse o cerrarse, o se detuvo."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Shutter",
+            "fr": "Volet",
+            "de": "Rollladen",
+            "es": "Persiana"
+          }
+        },
+        {
+          "key": "movement",
+          "type": "multi_select",
+          "label": {
+            "en": "Movement",
+            "fr": "Mouvement",
+            "de": "Bewegung",
+            "es": "Movimiento"
+          },
+          "options": [
+            {
+              "value": "opening",
+              "label": {
+                "en": "Opening",
+                "fr": "Ouverture",
+                "de": "Öffnet",
+                "es": "Abriendo"
+              }
+            },
+            {
+              "value": "closing",
+              "label": {
+                "en": "Closing",
+                "fr": "Fermeture",
+                "de": "Schließt",
+                "es": "Cerrando"
+              }
+            },
+            {
+              "value": "stationary",
+              "label": {
+                "en": "Stopped",
+                "fr": "Arrêté",
+                "de": "Gestoppt",
+                "es": "Detenido"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "movement",
+          "type": "string",
+          "label": {
+            "en": "Movement",
+            "fr": "Mouvement",
+            "de": "Bewegung",
+            "es": "Movimiento"
+          }
+        },
+        {
+          "key": "position",
+          "type": "number",
+          "label": {
+            "en": "Open position (%)",
+            "fr": "Position d'ouverture (%)",
+            "de": "Öffnungsposition (%)",
+            "es": "Posición de apertura (%)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "refresh_devices",
+      "label": {
+        "en": "Refresh iotty devices",
+        "fr": "Rafraîchir les appareils iotty",
+        "de": "iotty-Geräte aktualisieren",
+        "es": "Actualizar dispositivos iotty"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Read the device list and every status from the iotty cloud now.",
+        "fr": "Lit maintenant la liste et l'état de chaque appareil dans le cloud iotty.",
+        "de": "Liest jetzt die Geräteliste und jeden Status aus der iotty-Cloud.",
+        "es": "Lee ahora la lista y el estado de cada dispositivo en la nube de iotty."
+      },
+      "timeout_seconds": 30,
+      "outputs": [
+        {
+          "key": "devices",
+          "type": "number",
+          "label": {
+            "en": "Devices refreshed",
+            "fr": "Appareils rafraîchis",
+            "de": "Aktualisierte Geräte",
+            "es": "Dispositivos actualizados"
+          }
+        }
+      ]
+    },
+    {
+      "key": "stop_shutter",
+      "label": {
+        "en": "Stop a shutter",
+        "fr": "Arrêter un volet",
+        "de": "Rollladen anhalten",
+        "es": "Detener una persiana"
+      },
+      "description": {
+        "en": "Stop a moving iotty shutter where it is.",
+        "fr": "Arrête un volet iotty en mouvement là où il est.",
+        "de": "Hält einen fahrenden iotty-Rollladen an.",
+        "es": "Detiene una persiana iotty en movimiento."
       },
       "timeout_seconds": 15,
       "fields": [
@@ -151,29 +347,102 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Shutter",
+            "fr": "Volet",
+            "de": "Rollladen",
+            "es": "Persiana"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "done",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Command sent",
+            "fr": "Commande envoyée",
+            "de": "Befehl gesendet",
+            "es": "Comando enviado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "move_shutter",
+      "label": {
+        "en": "Move a shutter to a position",
+        "fr": "Placer un volet à une position",
+        "de": "Rollladen auf Position fahren",
+        "es": "Mover una persiana a una posición"
+      },
+      "description": {
+        "en": "Move an iotty shutter to an opening percentage (0 closed, 100 open).",
+        "fr": "Place un volet iotty à un pourcentage d'ouverture (0 fermé, 100 ouvert).",
+        "de": "Fährt einen iotty-Rollladen auf einen Öffnungsgrad (0 zu, 100 offen).",
+        "es": "Mueve una persiana iotty a un porcentaje de apertura (0 cerrada, 100 abierta)."
+      },
+      "timeout_seconds": 15,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Shutter",
+            "fr": "Volet",
+            "de": "Rollladen",
+            "es": "Persiana"
+          },
+          "required": true
+        },
+        {
+          "key": "position",
+          "type": "number",
+          "label": {
+            "en": "Position (%)",
+            "fr": "Position (%)",
+            "de": "Position (%)",
+            "es": "Posición (%)"
+          },
+          "required": true,
+          "default": 100,
+          "min": 0,
+          "max": 100
+        }
+      ],
+      "outputs": [
+        {
+          "key": "done",
+          "type": "boolean",
+          "label": {
+            "en": "Command sent",
+            "fr": "Commande envoyée",
+            "de": "Befehl gesendet",
+            "es": "Comando enviado"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "iotty_overview",
+      "label": {
+        "en": "iotty devices",
+        "fr": "Appareils iotty",
+        "de": "iotty-Geräte",
+        "es": "Dispositivos iotty"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "State of your switches, outlets and shutters, with a refresh button.",
+        "fr": "État de vos interrupteurs, prises et volets, avec un bouton de rafraîchissement.",
+        "de": "Zustand Ihrer Schalter, Steckdosen und Rollläden mit Aktualisieren-Schaltfläche.",
+        "es": "Estado de sus interruptores, enchufes y persianas, con botón de actualización."
+      },
+      "icon": "home",
+      "action_timeout_seconds": 30
     }
   ]
 }

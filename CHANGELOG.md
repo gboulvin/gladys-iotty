@@ -12,6 +12,16 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the iotty integration, created from the Gladys JavaScript template.
+- iotty integration through the iotty cloud (OAuth2 sign-in): light switches, outlets and shutters (open, close, stop, position), with polling every minute or slower.
+- Scene triggers (switch or outlet changed, shutter movement), scene actions (refresh devices, stop a shutter, move a shutter to a position) and an "iotty devices" dashboard widget.
+- Descriptions, manifest texts and documentation in English, French, German and Spanish; a cover image drawn for the integration.
+
+### Removed
+
+- The demo devices, weather provider and example scene entries of the template.
+
+### Changed
+
+- The Gladys integration SDK is already at its latest version (0.16.1).
 
 [Unreleased]: https://github.com/gboulvin/gladys-iotty/commits/main

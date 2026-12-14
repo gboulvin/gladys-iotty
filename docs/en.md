@@ -1,6 +1,6 @@
 # iotty
 
-iotty connected switches, plugs and shutters: on/off, opening and closing
+Control your iotty switches, outlets and shutters from Gladys, through the iotty cloud.
 
 ## Installation
 
@@ -10,11 +10,27 @@ iotty connected switches, plugs and shutters: on/off, opening and closing
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+1. Open the **Configuration** tab of the integration.
+2. Enter the **OAuth client id** and **client secret** provided by iotty, then save.
+3. Click **Connect** next to _iotty account_ and sign in with your iotty account.
+4. Optionally set the **refresh interval** (60 s minimum). Use **Test the connection** to check the link.
+
+The integration works through the iotty cloud only: an Internet connection is required.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+Open the **Discovery** tab: the switches, outlets and shutters of your iotty account are listed, ready to add.
+
+- **Switches and outlets**: on/off.
+- **Shutters**: open, close, stop, and an opening position from 0 (closed) to 100 (open).
+
+Statuses are read from the cloud at the refresh interval, so a change made on the wall or in the iotty app shows up after the next read.
+
+## Scenes and dashboards
+
+- **Triggers**: _Switch or outlet changed_ (new state on/off) and _Shutter movement_ (opening, closing, stopped, with the position).
+- **Actions**: _Refresh iotty devices_, _Stop a shutter_ and _Move a shutter to a position_.
+- **Widget**: _iotty devices_ shows the state of every device and a refresh button.
 
 ## Help
 
