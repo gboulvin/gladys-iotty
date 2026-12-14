@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-14
+
 ### Added
 
 - iotty integration through the iotty cloud (OAuth2 sign-in): light switches, outlets and shutters (open, close, stop, position), with polling every minute or slower.
@@ -24,4 +26,5 @@ the notes of the version's GitHub Release.
 
 - The Gladys integration SDK is already at its latest version (0.16.1).
 
-[Unreleased]: https://github.com/gboulvin/gladys-iotty/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-iotty/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-iotty/releases/tag/v1.1.0
