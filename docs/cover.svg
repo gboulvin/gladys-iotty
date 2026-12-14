@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#0b3d5c"/>
+  <rect y="400" width="800" height="134" fill="#082c43"/>
+  <!-- switch -->
+  <rect x="120" y="150" width="190" height="190" rx="28" fill="#ffffff"/>
+  <rect x="165" y="195" width="100" height="100" rx="50" fill="#e8f1f6"/>
+  <circle cx="215" cy="245" r="30" fill="#14b8a6"/>
+  <path d="M215 222 v22" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+  <!-- shutter -->
+  <rect x="440" y="130" width="240" height="230" rx="18" fill="#ffffff"/>
+  <g fill="#14b8a6">
+    <rect x="456" y="146" width="208" height="26" rx="6"/>
+    <rect x="456" y="180" width="208" height="26" rx="6"/>
+    <rect x="456" y="214" width="208" height="26" rx="6"/>
+  </g>
+  <g fill="#cfe3ee">
+    <rect x="456" y="248" width="208" height="26" rx="6"/>
+    <rect x="456" y="282" width="208" height="26" rx="6"/>
+    <rect x="456" y="316" width="208" height="26" rx="6"/>
+  </g>
+  <path d="M560 112 l-16 -0 16 -22 16 22 z" fill="#14b8a6"/>
+  <text x="400" y="475" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="80" font-weight="700" fill="#ffffff">iotty</text>
+</svg>
